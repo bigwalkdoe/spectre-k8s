@@ -1,4 +1,4 @@
-# Gitleaks configuration for clipwake
+# Gitleaks configuration for spectre-k8s
 # https://github.com/gitleaks/gitleaks
 
 [allowlist]
