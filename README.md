@@ -1,6 +1,26 @@
 # spectre-k8s
 
-`spectre-k8s` is an opinionated, config-driven bootstrap for fresh **Ubuntu** and **Debian** servers. It applies a secure host baseline and installs **k3s** (single-node server by default) so you can run Kubernetes workloads on a prepared machine.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Shell](https://img.shields.io/badge/Made_with-Bash-4EAA25?logo=gnubash&logoColor=white)](#development-checks)
+[![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian-E95420?logo=ubuntu&logoColor=white)](#supported-systems)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-k3s-326CE5?logo=kubernetes&logoColor=white)](#what-the-bootstrap-does)
+
+Opinionated, config-driven bootstrap for fresh Ubuntu and Debian servers. It applies a secure host baseline and installs k3s (single-node server by default) so you can run Kubernetes workloads on a prepared machine.
+
+## Contents
+
+- [Features](#features)
+- [Supported systems](#supported-systems)
+- [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [What the bootstrap does](#what-the-bootstrap-does)
+- [Security and operations notes](#security-and-operations-notes)
+- [Backups and restore](#backups-and-restore)
+- [Development checks](#development-checks)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
 
 - **Config-driven:** edit one file, run one command.
 - **Idempotent:** safe to re-run; modules converge state.
@@ -96,6 +116,14 @@ find . -name "*.sh" -type f -print0 | xargs -0 -n1 bash -n
 # if available:
 shellcheck -S style setup.sh lib/*.sh modules/*.sh templates/backup/spectre-k8s-backup.sh
 ```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make focused changes
+4. Run `bash -n` and `shellcheck` on changed scripts
+5. Open a pull request
 
 ## License
 
