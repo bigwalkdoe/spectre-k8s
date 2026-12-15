@@ -128,3 +128,7 @@ shellcheck -S style setup.sh lib/*.sh modules/*.sh templates/backup/spectre-k8s-
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## License
+
+Free to use locally. For supported/licensed use, get a license at [Arcvanti Devtools](https://devtools-licensing.fly.dev/catalog/) — or get the [Bundle](https://devtools-licensing.fly.dev/catalog/) for all tools.
