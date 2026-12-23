@@ -9,29 +9,29 @@ Opinionated, config-driven bootstrap for fresh Ubuntu and Debian servers. It app
 
 ## Contents
 
-- [Features](#features)
-- [Supported systems](#supported-systems)
-- [Quick start](#quick-start)
-- [Configuration](#configuration)
-- [What the bootstrap does](#what-the-bootstrap-does)
-- [Security and operations notes](#security-and-operations-notes)
-- [Backups and restore](#backups-and-restore)
-- [Development checks](#development-checks)
-- [Contributing](#contributing)
-- [License](#license)
+• [Features](#features)
+• [Supported systems](#supported-systems)
+• [Quick start](#quick-start)
+• [Configuration](#configuration)
+• [What the bootstrap does](#what-the-bootstrap-does)
+• [Security and operations notes](#security-and-operations-notes)
+• [Backups and restore](#backups-and-restore)
+• [Development checks](#development-checks)
+• [Contributing](#contributing)
+• [License](#license)
 
 ## Features
 
-- **Config-driven:** edit one file, run one command.
-- **Idempotent:** safe to re-run; modules converge state.
-- **Auditable:** modular Bash scripts, minimal prerequisites.
-- **Baseline + Kubernetes:** host hardening plus k3s installation and kubeconfig setup.
+• **Config-driven:** edit one file, run one command.
+• **Idempotent:** safe to re-run; modules converge state.
+• **Auditable:** modular Bash scripts, minimal prerequisites.
+• **Baseline + Kubernetes:** host hardening plus k3s installation and kubeconfig setup.
 
 ## Supported systems
 
-- Ubuntu and Debian (currently supported LTS/stable releases, e.g. Ubuntu 22.04/24.04+, Debian 12+)
-- `systemd`-based systems with `apt`
-- Root (or sudo) access and outbound network access for package installation
+• Ubuntu and Debian (currently supported LTS/stable releases, e.g. Ubuntu 22.04/24.04+, Debian 12+)
+• `systemd`-based systems with `apt`
+• Root (or sudo) access and outbound network access for package installation
 
 ## Quick start
 
@@ -95,19 +95,19 @@ Real configuration lives in `config/spectre-k8s.conf` (gitignored). Copy from `c
 
 ## Security and operations notes
 
-- **Config validation:** run `./setup.sh --dry-run` (or `--check`) to validate configuration and preview planned modules without making system changes.
-- **SSH lockout safety:** with password auth disabled (default), setup fails if no admin key is available unless `ALLOW_LOCKOUT_RISK=yes`.
-- **Firewall/Kubernetes networking:** default allows SSH and `6443/tcp`. Depending on your workload (ingress controllers, LoadBalancer/NodePort exposure, CNI requirements, multi-node expansion), you must explicitly allow required ports and validate reachability. Common additions: `80,443/tcp` for ingress; `8472/udp` (and related ports) for multi-node Flannel/VXLAN setups.
-- **k3s options:** use `K3S_SERVER_ARGS` to tailor the server install (e.g. `--disable traefik`, `--disable servicelb`, `--write-kubeconfig-mode 0640`).
-- **Backups:** explicit paths only (host/config and k3s server state by default). They do **not** automatically cover all workload data/PVC contents; back up application data separately as needed.
-- **Idempotency:** re-running `sudo ./setup.sh` is supported.
+• **Config validation:** run `./setup.sh --dry-run` (or `--check`) to validate configuration and preview planned modules without making system changes.
+• **SSH lockout safety:** with password auth disabled (default), setup fails if no admin key is available unless `ALLOW_LOCKOUT_RISK=yes`.
+• **Firewall/Kubernetes networking:** default allows SSH and `6443/tcp`. Depending on your workload (ingress controllers, LoadBalancer/NodePort exposure, CNI requirements, multi-node expansion), you must explicitly allow required ports and validate reachability. Common additions: `80,443/tcp` for ingress; `8472/udp` (and related ports) for multi-node Flannel/VXLAN setups.
+• **k3s options:** use `K3S_SERVER_ARGS` to tailor the server install (e.g. `--disable traefik`, `--disable servicelb`, `--write-kubeconfig-mode 0640`).
+• **Backups:** explicit paths only (host/config and k3s server state by default). They do **not** automatically cover all workload data/PVC contents; back up application data separately as needed.
+• **Idempotency:** re-running `sudo ./setup.sh` is supported.
 
 ## Backups and restore
 
-- Manual backup: `sudo /usr/local/sbin/spectre-k8s-backup`
-- List archives: `sudo /usr/local/sbin/spectre-k8s-backup --list`
-- Logs: `/var/log/spectre-k8s-backup.log`
-- Restore carefully by extracting required files/config/state from archives and restarting affected services. For k3s state recovery, follow k3s backup/restore guidance appropriate to your datastore/topology and test restores in a safe environment.
+• Manual backup: `sudo /usr/local/sbin/spectre-k8s-backup`
+• List archives: `sudo /usr/local/sbin/spectre-k8s-backup --list`
+• Logs: `/var/log/spectre-k8s-backup.log`
+• Restore carefully by extracting required files/config/state from archives and restarting affected services. For k3s state recovery, follow k3s backup/restore guidance appropriate to your datastore/topology and test restores in a safe environment.
 
 ## Development checks
 
@@ -134,7 +134,7 @@ https://arcvanti-devtools.fly.dev/catalog/
 
 ## Commercial License
 
-Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
 
 ### Activate a license
 
